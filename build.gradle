@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+allprojects {
+    group = project.maven_group
+    version = project.mod_version
+}
+
+subprojects {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        maven {
+            name = 'FirstDark'
+            url = 'https://maven.firstdark.dev/releases'
+        }
+    }
+    plugins.withId('java') {
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+        }
+    }
+}
+
+tasks.register('cleanAll') {
+    dependsOn subprojects.collect { it.tasks.named('clean') }
+}

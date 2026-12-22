@@ -1,0 +1,62 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.16-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name + '-1.21.x'
+}
+
+repositories {
+    maven {
+        name = 'FirstDark'
+        url = 'https://maven.firstdark.dev/releases'
+    }
+}
+
+loom {
+    mods {
+        "avenrpc" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.mc_version_121}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings_121}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version_121}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version_121}"
+
+    include "dev.firstdark.discordrpc:discord-rpc:1.0.6"
+
+    implementation project(':common')
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = project.java_version_121.toInteger()
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.toVersion(project.java_version_121)
+    targetCompatibility = JavaVersion.toVersion(project.java_version_121)
+}
+
+jar {
+    dependsOn ':common:jar'
+    from(project(':common').sourceSets.main.output) {
+        into '/'
+    }
+}

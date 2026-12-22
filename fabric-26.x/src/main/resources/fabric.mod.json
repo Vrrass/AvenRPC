@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "id": "avenrpc",
+    "version": "${version}",
+    "name": "Aven RPC",
+    "description": "Discord Rich Presence for Aven Client",
+    "authors": ["Aven Client"],
+    "contact": {
+        "homepage": "",
+        "sources": ""
+    },
+    "license": "MIT",
+    "icon": "assets/avenrpc/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.avenrpc.fabric26.AvenRPCMod"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.0",
+        "minecraft": "~26.4.1",
+        "java": ">=25"
+    }
+}
